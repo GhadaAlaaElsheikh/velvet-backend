@@ -6,33 +6,19 @@ import {
   IsNumber,
   IsString,
   ValidateNested,
-  ArrayMinSize,
-  ArrayMaxSize,
   IsOptional,
-  IsIn,
+  Min,
+  ArrayMinSize,
 } from "class-validator";
 
 import { Type } from "class-transformer";
 
-class GiftBagSelectionDto {
-  @IsMongoId()
-  product: string;
-
-  @IsString()
-  size: string;
-
-  @IsIn(["bakhoor", "candle", "perfume"])
-  type: string;
-
-  @IsOptional()
-  @IsString()
-  scent?: string;
-}
 class OrderItemDto {
   @IsMongoId()
   product: string;
 
   @IsNumber()
+  @Min(1)
   quantity: number;
 
   @IsString()
@@ -41,23 +27,11 @@ class OrderItemDto {
   @IsOptional()
   @IsString()
   scent?: string;
-
-  @IsOptional()
-  @IsNumber()
-  @Type(() => Number)
-  price?: number;
-
-  @IsOptional()
-  @IsArray()
-  @ArrayMinSize(5)
-  @ArrayMaxSize(5)
-  @ValidateNested({ each: true })
-  @Type(() => GiftBagSelectionDto)
-  giftBagSelections?: GiftBagSelectionDto[];
 }
 
 export class CreateOrderDto {
   @IsArray()
+  @ArrayMinSize(1)
   @ValidateNested({ each: true })
   @Type(() => OrderItemDto)
   items: OrderItemDto[];

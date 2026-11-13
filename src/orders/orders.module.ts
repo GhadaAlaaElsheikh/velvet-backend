@@ -10,8 +10,7 @@ import {
 } from './schemas/order.schema';
 import { User, UserSchema } from 'src/users/schemas/user.schema';
 import { Product, ProductSchema } from 'src/products/schemas/product.schema';
-import { Category, CategorySchema } from 'src/categories/schemas/category.schema';
-
+ 
 @Module({
   imports: [
     MongooseModule.forFeature([
@@ -23,8 +22,7 @@ import { Category, CategorySchema } from 'src/categories/schemas/category.schema
         name: User.name,
         schema: UserSchema,
       },
-      { name: Category.name, schema: CategorySchema },
-      { name: Product.name, schema: ProductSchema },
+     { name: Product.name, schema: ProductSchema },
     ]),
   ],
   controllers: [OrdersController],

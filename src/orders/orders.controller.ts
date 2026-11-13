@@ -24,14 +24,14 @@ export class OrdersController {
 
   // Customer creates an order
   @Post()
-  @UseGuards(JwtAuthGuard)
+ 
   create(
     @Body() body: CreateOrderDto,
-    @Req() req: any,
+   
   ) {
     return this.ordersService.create(
       body,
-      req.user.userId,
+     
     );
   }
 
