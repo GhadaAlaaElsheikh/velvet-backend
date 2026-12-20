@@ -52,6 +52,9 @@ export class CreateOrderDto {
   country: string;
 
   @IsString()
+  governorate: string;
+
+  @IsString()
   city: string;
 
   @IsString()

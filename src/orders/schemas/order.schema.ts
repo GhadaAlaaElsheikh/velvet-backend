@@ -57,7 +57,8 @@ export class Order {
 
   @Prop({ required: true })
   city: string;
-
+@Prop({ required: true })
+governorate: string;
   @Prop({ required: true })
   address: string;
 

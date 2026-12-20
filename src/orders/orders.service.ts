@@ -1,5 +1,6 @@
 
 import {
+  BadRequestException,
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
@@ -12,6 +13,47 @@ import { CreateOrderDto } from "./dto/create-order.dto";
 import { sendTelegramMessage } from "src/utils/telegram";
 import { User } from "src/users/schemas/user.schema";
 import { Product } from "src/products/schemas/product.schema";
+
+// Shipping prices by governorate
+const SHIPPING_PRICES: Record<string, number> = {
+  // 50 EGP
+  monufia: 50,
+
+  // 70 EGP
+  cairo: 70,
+  giza: 70,
+
+  // 80 EGP - Delta, Canal Cities, Alexandria
+  sharqia: 80,
+  gharbia: 80,
+  dakahlia: 80,
+  qalyubia: 80,
+  kafr_elsheikh: 80,
+  beheira: 80,
+  damietta: 80,
+  port_said: 80,
+  ismailia: 80,
+  suez: 80,
+  alexandria: 80,
+
+  // 90 EGP - Upper Egypt
+  fayoum: 90,
+  beni_suef: 90,
+  minya: 90,
+  assiut: 90,
+  sohag: 90,
+  qena: 90,
+  luxor: 90,
+  aswan: 90,
+
+  // 120 EGP
+  south_sinai: 120,
+  red_sea: 120,
+  hurghada: 120,
+  matrouh: 120,
+  sharm_elsheikh: 120,
+  new_valley: 120,
+};
 
 @Injectable()
 export class OrdersService {
@@ -28,7 +70,15 @@ export class OrdersService {
 
   // Create Order
   async create(body: CreateOrderDto, userId?: string) {
-    const shippingPrice = 40;
+
+    // Calculate shipping price
+    const governorate = body.governorate.trim().toLowerCase();
+
+    const shippingPrice = SHIPPING_PRICES[governorate];
+
+    if (shippingPrice === undefined) {
+      throw new BadRequestException("Invalid governorate");
+    }
 
     // Check user only if the order belongs to a logged-in user
     if (userId) {
@@ -88,6 +138,7 @@ export class OrdersService {
       0,
     );
 
+    // Calculate total price
     const totalPrice = subtotal + shippingPrice;
 
     // Create Order
@@ -98,6 +149,7 @@ export class OrdersService {
       email: body.email,
       phone: body.phone,
       country: body.country,
+      governorate: body.governorate,
       city: body.city,
       address: body.address,
       items: calculatedItems,
@@ -147,6 +199,7 @@ ${body.phone}
 
 📍 Shipping Address:
 Country: ${body.country}
+Governorate: ${body.governorate}
 City: ${body.city}
 Address: ${body.address}
 
