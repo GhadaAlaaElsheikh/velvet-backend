@@ -1,11 +1,10 @@
 
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { HydratedDocument, Types } from "mongoose";
- 
+
 export type OrderDocument = HydratedDocument<Order>;
 
 @Schema({ _id: false })
- 
 export class OrderItem {
   @Prop({
     type: Types.ObjectId,
@@ -24,8 +23,7 @@ export class OrderItem {
   price: number;
 
   @Prop()
-scent?: string;
-  
+  scent?: string;
 }
 
 export const OrderItemSchema =
@@ -39,6 +37,15 @@ export class Order {
     required: false,
   })
   user?: Types.ObjectId;
+
+  @Prop({
+    enum: ["regular", "discover"],
+    default: "regular",
+  })
+  orderType: string;
+
+  @Prop({ default: false })
+  isDiscover: boolean;
 
   @Prop({ required: true })
   firstName: string;
@@ -57,8 +64,10 @@ export class Order {
 
   @Prop({ required: true })
   city: string;
-@Prop({ required: true })
-governorate: string;
+
+  @Prop({ required: true })
+  governorate: string;
+
   @Prop({ required: true })
   address: string;
 

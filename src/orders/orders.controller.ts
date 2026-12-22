@@ -15,12 +15,12 @@ import { CreateOrderDto } from "./dto/create-order.dto";
 
 import { JwtAuthGuard } from "../auth/guards/jwt-auth.guard";
 import { AdminGuard } from "../auth/guards/admin.guard";
-
+ 
 @Controller("orders")
 export class OrdersController {
   constructor(
     private readonly ordersService: OrdersService,
-  ) {}
+     ) {}
 
   // Customer creates an order
   @Post()
@@ -49,6 +49,14 @@ export class OrdersController {
   ) {
     return this.ordersService.findByUser(req.user.userId);
   }
+
+
+  // Get Discover Products
+  @Get("discover/products")
+  getDiscoverProducts() {
+    return this.ordersService.getDiscoverProducts();
+  }
+
   // Authenticated user can get one order
   @Get(":id")
   @UseGuards(JwtAuthGuard)
