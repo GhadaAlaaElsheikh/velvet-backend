@@ -9,8 +9,8 @@ import {
   IsOptional,
   Min,
   ArrayMinSize,
-  ArrayMaxSize,
   IsIn,
+  IsNotEmpty,
 } from "class-validator";
 
 import { Type } from "class-transformer";
@@ -29,16 +29,24 @@ class OrderItemDto {
   @IsOptional()
   @IsString()
   scent?: string;
+
+  @IsOptional()
+  @IsIn(["regular", "discover"])
+  itemType?: string;
+
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  discoverGroupId?: string;
 }
 
 export class CreateOrderDto {
   @IsOptional()
-  @IsIn(["regular", "discover"])
+  @IsIn(["regular", "discover", "mixed"])
   orderType?: string;
 
   @IsArray()
   @ArrayMinSize(1)
-  @ArrayMaxSize(4)
   @ValidateNested({ each: true })
   @Type(() => OrderItemDto)
   items: OrderItemDto[];

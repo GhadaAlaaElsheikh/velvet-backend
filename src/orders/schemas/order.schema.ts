@@ -24,6 +24,15 @@ export class OrderItem {
 
   @Prop()
   scent?: string;
+
+  @Prop({
+    enum: ["regular", "discover"],
+    default: "regular",
+  })
+  itemType: string;
+
+  @Prop()
+  discoverGroupId?: string;
 }
 
 export const OrderItemSchema =
@@ -39,7 +48,7 @@ export class Order {
   user?: Types.ObjectId;
 
   @Prop({
-    enum: ["regular", "discover"],
+    enum: ["regular", "discover", "mixed"],
     default: "regular",
   })
   orderType: string;
