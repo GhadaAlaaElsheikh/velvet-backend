@@ -68,26 +68,24 @@ export class OrdersService {
   ) {}
 
   // Get Discover Products
-  async getDiscoverProducts() {
-    const category = await this.categoryModel.findOne({
-      name: "Luxury Perfumes",
-    });
+async getDiscoverProducts() {
+  const category = await this.categoryModel.findOne({
+    name: "Luxury Perfumes",
+  });
 
-    if (!category) {
-      throw new NotFoundException("Perfumes category not found");
-    }
-
-    const products = await this.productModel
-      .find({
-        category: category._id,
-        stock: { $gt: 0 },
-        isGiftBag: { $ne: true },
-      })
-      .select("name description images price category gender scents")
-      .sort({ createdAt: -1 });
-
-    return products;
+  if (!category) {
+    throw new NotFoundException("Perfumes category not found");
   }
+
+  const products = await this.productModel
+    .find({
+      category: category._id,
+    })
+    .select("name description images price category gender scents sizes stock")
+    .sort({ createdAt: -1 });
+
+  return products;
+}
 
   // Create Order
   async create(body: CreateOrderDto, userId?: string) {
