@@ -70,7 +70,7 @@ export class OrdersService {
   // Get Discover Products
   async getDiscoverProducts() {
     const category = await this.categoryModel.findOne({
-      name: "Perfumes",
+      name: "Luxury Perfumes",
     });
 
     if (!category) {
@@ -171,7 +171,7 @@ export class OrdersService {
 
     if (discoverItems.length > 0) {
       perfumesCategory = await this.categoryModel.findOne({
-        name: "Perfumes",
+        name: "Luxury Perfumes",
       });
 
       if (!perfumesCategory) {
