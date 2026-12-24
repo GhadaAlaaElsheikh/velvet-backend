@@ -79,7 +79,7 @@ async getDiscoverProducts() {
 
   const products = await this.productModel
     .find({
-      category: category._id,
+    
     })
     .select("name description images price category gender scents sizes stock")
     .sort({ createdAt: -1 });
