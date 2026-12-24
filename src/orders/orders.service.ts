@@ -135,30 +135,22 @@ async getDiscoverProducts() {
     }
 
     // Validate each Discover group
-    for (const [groupId, items] of discoverGroups) {
-      if (items.length !== 4) {
-        throw new BadRequestException(
-          `Discover group ${groupId} must contain exactly 4 perfumes`,
-        );
-      }
+for (const [groupId, items] of discoverGroups) {
+  if (items.length !== 4) {
+    throw new BadRequestException(
+      `Discover group ${groupId} must contain exactly 4 perfumes`,
+    );
+  }
 
-      const productIds = items.map((item) => item.product);
-      const uniqueIds = new Set(productIds);
-
-      if (uniqueIds.size !== 4) {
-        throw new BadRequestException(
-          `Discover group ${groupId} must contain 4 different perfumes`,
-        );
-      }
-
-      for (const item of items) {
-        if (item.quantity !== 1) {
-          throw new BadRequestException(
-            "Each Discover perfume must have quantity 1",
-          );
-        }
-      }
+  // Allow selecting the same perfume more than once
+  for (const item of items) {
+    if (item.quantity !== 1) {
+      throw new BadRequestException(
+        "Each Discover perfume must have quantity 1",
+      );
     }
+  }
+}
 
     // Get Perfumes category when Discover items exist
     let perfumesCategory: any = null;
