@@ -71,7 +71,17 @@ async getDiscoverProducts() {
   const categoryId = new Types.ObjectId(
     "6a74a9edc12362452e2523fa",
   );
+console.log("PRODUCT COLLECTION:", this.productModel.collection.name);
 
+console.log(
+  "TOTAL PRODUCTS:",
+  await this.productModel.countDocuments(),
+);
+
+console.log(
+  "SAMPLE PRODUCTS:",
+  await this.productModel.find().limit(3).select("name category").lean(),
+);
   const products = await this.productModel
     .find({
       category: categoryId,
@@ -83,7 +93,17 @@ async getDiscoverProducts() {
     .lean();
 
   console.log("DISCOVER PRODUCTS COUNT:", products.length);
+console.log("PRODUCT COLLECTION:", this.productModel.collection.name);
 
+console.log(
+  "TOTAL PRODUCTS:",
+  await this.productModel.countDocuments(),
+);
+
+console.log(
+  "SAMPLE PRODUCTS:",
+  await this.productModel.find().limit(3).select("name category").lean(),
+);
   return products;
 }
 
