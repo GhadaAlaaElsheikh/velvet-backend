@@ -67,7 +67,6 @@ export class OrdersService {
     private readonly categoryModel: Model<Category>,
   ) {}
 
-  // Get Discover Products
 async getDiscoverProducts() {
   const category = await this.categoryModel.findOne({
     name: "Luxury Perfumes",
@@ -76,10 +75,10 @@ async getDiscoverProducts() {
   if (!category) {
     throw new NotFoundException("Perfumes category not found");
   }
-console.log("DISCOVER PRODUCTS COUNT:", await this.productModel.countDocuments());
+
   const products = await this.productModel
     .find({
-    
+      category: category._id,
     })
     .select("name description images price category gender scents sizes stock")
     .sort({ createdAt: -1 });
