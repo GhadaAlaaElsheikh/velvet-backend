@@ -76,7 +76,7 @@ async getDiscoverProducts() {
   if (!category) {
     throw new NotFoundException("Perfumes category not found");
   }
-
+console.log("DISCOVER PRODUCTS COUNT:", await this.productModel.countDocuments());
   const products = await this.productModel
     .find({
     
