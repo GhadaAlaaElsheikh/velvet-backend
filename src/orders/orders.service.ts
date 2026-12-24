@@ -6,7 +6,7 @@ import {
 } from "@nestjs/common";
 
 import { InjectModel } from "@nestjs/mongoose";
-import { Model } from "mongoose";
+import { Model, Types } from "mongoose";
 
 import { Order } from "./schemas/order.schema";
 import { CreateOrderDto } from "./dto/create-order.dto";
@@ -68,28 +68,21 @@ export class OrdersService {
   ) {}
 
 async getDiscoverProducts() {
-  const categories = await this.categoryModel.find().select("name");
-
-  console.log("ALL CATEGORIES:", categories);
-
-  const category = await this.categoryModel.findOne({
-    name: "Luxury Perfumes",
-  });
-
-  console.log("LUXURY PERFUMES CATEGORY:", category);
-
-  if (!category) {
-    throw new NotFoundException("Perfumes category not found");
-  }
+  const categoryId = new Types.ObjectId(
+    "6a74a9edc12362452e2523fa",
+  );
 
   const products = await this.productModel
     .find({
-      category: category._id,
+      category: categoryId,
+      stock: { $gt: 0 },
+      isGiftBag: { $ne: true },
     })
-    .select("name category")
-    .sort({ createdAt: -1 });
+    .select("name description images price category gender scents sizes stock")
+    .sort({ createdAt: -1 })
+    .lean();
 
-  console.log("DISCOVER PRODUCTS:", products);
+  console.log("DISCOVER PRODUCTS COUNT:", products.length);
 
   return products;
 }
