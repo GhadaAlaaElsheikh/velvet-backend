@@ -168,33 +168,49 @@ for (const [groupId, items] of discoverGroups) {
     const calculatedItems: any[] = [];
     let subtotal = 0;
 
-    // Calculate Discover items
-    for (const item of discoverItems) {
-      const product = await this.productModel.findOne({
-        _id: item.product,
-        category: perfumesCategory._id,
-        stock: { $gt: 0 },
-        isGiftBag: { $ne: true },
-      });
+  // Calculate Discover items
+for (const item of discoverItems) {
+  const product = await this.productModel.findById(item.product);
 
-      if (!product) {
-        throw new BadRequestException(
-          `Invalid or unavailable Discover perfume: ${item.product}`,
-        );
-      }
+  if (!product) {
+    throw new BadRequestException(
+      `Discover perfume not found: ${item.product}`,
+    );
+  }
 
-      calculatedItems.push({
-        product: product._id,
-        quantity: 1,
-        size: "3 ML",
-        price: 30,
-        scent: item.scent,
-        itemType: "discover",
-        discoverGroupId: item.discoverGroupId,
-      });
+  if (
+    product.category.toString() !==
+    perfumesCategory._id.toString()
+  ) {
+    throw new BadRequestException(
+      `Discover perfume must belong to Luxury Perfumes: ${product.name}`,
+    );
+  }
 
-      subtotal += 30;
-    }
+  if (product.stock <= 0) {
+    throw new BadRequestException(
+      `Discover perfume is out of stock: ${product.name}`,
+    );
+  }
+
+  if (product.isGiftBag) {
+    throw new BadRequestException(
+      `Gift bags are not allowed in Discover: ${product.name}`,
+    );
+  }
+
+  calculatedItems.push({
+    product: product._id,
+    quantity: 1,
+    size: "3 ML",
+    price: 30,
+    scent: item.scent,
+    itemType: "discover",
+    discoverGroupId: item.discoverGroupId,
+  });
+
+  subtotal += 30;
+}
 
     // Calculate Regular items
     for (const item of regularItems) {
