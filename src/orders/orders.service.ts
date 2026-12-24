@@ -68,9 +68,15 @@ export class OrdersService {
   ) {}
 
 async getDiscoverProducts() {
+  const categories = await this.categoryModel.find().select("name");
+
+  console.log("ALL CATEGORIES:", categories);
+
   const category = await this.categoryModel.findOne({
     name: "Luxury Perfumes",
   });
+
+  console.log("LUXURY PERFUMES CATEGORY:", category);
 
   if (!category) {
     throw new NotFoundException("Perfumes category not found");
@@ -80,8 +86,10 @@ async getDiscoverProducts() {
     .find({
       category: category._id,
     })
-    .select("name description images price category gender scents sizes stock")
+    .select("name category")
     .sort({ createdAt: -1 });
+
+  console.log("DISCOVER PRODUCTS:", products);
 
   return products;
 }
